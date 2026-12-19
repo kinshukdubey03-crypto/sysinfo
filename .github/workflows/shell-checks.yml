@@ -1,0 +1,28 @@
+name: Shell checks
+
+on:
+  push:
+    branches: ["main", "complete-sysinfo-tool"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install ShellCheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes shellcheck
+
+      - name: Check Bash syntax
+        run: bash -n sysinfo.sh
+
+      - name: Run tests
+        run: bash tests/test_sysinfo.sh
+
+      - name: Run ShellCheck
+        run: shellcheck sysinfo.sh tests/test_sysinfo.sh

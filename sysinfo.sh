@@ -6,7 +6,7 @@
 set -o nounset
 set -o pipefail
 
-readonly VERSION="1.0.0"
+readonly SYSINFO_VERSION="1.0.0"
 readonly SCRIPT_NAME="${0##*/}"
 
 COLOR=1
@@ -16,7 +16,7 @@ fi
 
 usage() {
   cat <<EOF
-$SCRIPT_NAME $VERSION - display useful Linux system information
+$SCRIPT_NAME $SYSINFO_VERSION - display useful Linux system information
 
 Usage:
   $SCRIPT_NAME [OPTIONS]
@@ -73,6 +73,7 @@ item() {
 read_os() {
   if [[ -r /etc/os-release ]]; then
     # os-release is a shell-compatible data file supplied by the OS.
+    # shellcheck source=/etc/os-release
     . /etc/os-release
     printf '%s' "${PRETTY_NAME:-${NAME:-Unknown Linux}}"
   else
